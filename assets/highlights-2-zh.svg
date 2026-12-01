@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img">
+  
+  <g transform="translate(10, 10)">
+    <rect width="620" height="340" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <path d="M 0 16 Q 0 0 16 0 L 604 0 Q 620 0 620 16 L 620 82 L 0 82 Z" fill="#dbeafe"/>
+    <rect x="24" y="20" width="40" height="40" rx="10" fill="#2563eb"/>
+    <text x="44" y="46" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="800">03</text>
+    <text x="78" y="38" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="800">PDP 多规格联动与长页面首屏摩擦</text>
+    <text x="78" y="61" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="500">尺寸图不联动、15 规格平铺、移动端 9 屏长滑丢价格</text>
+    
+    <rect x="26" y="102" width="188" height="196" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="40" y="116" width="76" height="86" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="49" y="154" fill="#1d4ed8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">Img 1 / 5</text>
+    <text x="49" y="172" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9">No sync</text>
+    <text x="126" y="128" fill="#dc2626" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700">Color: (?)</text>
+    <rect x="126" y="136" width="74" height="22" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="133" y="151" fill="#334155" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9">90x46 cm</text>
+    <rect x="126" y="164" width="74" height="22" rx="5" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="132" y="179" fill="#1e40af" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9">105x51 cm</text>
+    <rect x="40" y="214" width="160" height="24" rx="6" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="50" y="230" fill="#9a3412" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700">Mobile ATC y=1299px</text>
+    <rect x="40" y="248" width="160" height="34" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+    <text x="50" y="269" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">No sticky price bar</text>
+    
+    
+    <circle cx="240" cy="124" r="4" fill="#2563eb"/>
+    <text x="254" y="128" fill="#1e293b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">切尺码主图不变</text>
+    <text x="254" y="146" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5">573 选 105x51cm 仍停在 1/5，且标签误写 Color</text>
+    <circle cx="240" cy="168" r="4" fill="#2563eb"/>
+    <text x="254" y="172" fill="#1e293b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">15 个组合强行平铺</text>
+    <text x="254" y="190" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5">569 将 3 类型 × 5 颜色混排，缺双维度选择器</text>
+    <circle cx="240" cy="212" r="4" fill="#2563eb"/>
+    <text x="254" y="216" fill="#1e293b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">吸顶价格栏缺失</text>
+    <text x="254" y="234" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5">桌面 15277px / 手机 7620px 滑到底部看不到价格</text>
+    <circle cx="240" cy="256" r="4" fill="#2563eb"/>
+    <text x="254" y="260" fill="#1e293b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">移动首屏无加购 CTA</text>
+    <text x="254" y="278" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5">Añadir al Carrito 位于 y=1299px，仅 Toast 提示</text>
+    <rect x="236" y="294" width="358" height="28" rx="7" fill="#e2e8f0"/>
+    <text x="248" y="313" fill="#0f172a" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700">HIGH · Issues #4 &amp; #5</text>
+  </g>
+  <g transform="translate(650, 10)">
+    <rect width="620" height="340" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <path d="M 0 16 Q 0 0 16 0 L 604 0 Q 620 0 620 16 L 620 82 L 0 82 Z" fill="#ede9fe"/>
+    <rect x="24" y="20" width="40" height="40" rx="10" fill="#7c3aed"/>
+    <text x="44" y="46" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="800">04</text>
+    <text x="78" y="38" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="800">结账阻力、8.38MB 资源与 /es 混杂</text>
+    <text x="78" y="61" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="500">超大 PNG 拖垮解码与 FCP，多处页面与接口未对齐西语站</text>
+    
+    <rect x="26" y="102" width="188" height="196" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="40" y="116" width="160" height="36" rx="7" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="50" y="132" fill="#991b1b" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700">67 imgs &gt; 500KB</text>
+    <text x="50" y="146" fill="#dc2626" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">max 8.38 MB PNG</text>
+    <rect x="40" y="162" width="160" height="32" rx="7" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="50" y="182" fill="#92400e" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700">FCP 2768ms · nw=0 (31)</text>
+    <rect x="40" y="204" width="160" height="34" rx="7" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <text x="50" y="220" fill="#5b21b6" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700">/es + English Mix</text>
+    <text x="50" y="232" fill="#6d28d9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9">hreflang http://</text>
+    <rect x="40" y="248" width="160" height="32" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="50" y="268" fill="#334155" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">Coupon + Broken PayPal</text>
+    
+    
+    <circle cx="240" cy="124" r="4" fill="#7c3aed"/>
+    <text x="254" y="128" fill="#1e293b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">结账与导航阻断</text>
+    <text x="254" y="146" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5">优惠码常驻展开、PayPal 裂图、导航溢出与空类目</text>
+    <circle cx="240" cy="168" r="4" fill="#7c3aed"/>
+    <text x="254" y="172" fill="#1e293b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">图片体积严重超标</text>
+    <text x="254" y="190" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5">67/195 张图 &gt;500KB（最大 8.38MB），FCP 达 2768ms</text>
+    <circle cx="240" cy="212" r="4" fill="#7c3aed"/>
+    <text x="254" y="216" fill="#1e293b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">滚动后 31 图未解码</text>
+    <text x="254" y="234" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5">详情页与卡片大量 brokenAfterScroll (nw=0)</text>
+    <circle cx="240" cy="256" r="4" fill="#7c3aed"/>
+    <text x="254" y="260" fill="#1e293b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">本地化与 SEO 缺口</text>
+    <text x="254" y="278" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5">/es 混杂英文与全英文条款页，hreflang 误用 http://</text>
+    <rect x="236" y="294" width="358" height="28" rx="7" fill="#e2e8f0"/>
+    <text x="248" y="313" fill="#0f172a" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700">HIGH / MEDIUM · Issues #6, #7, #8, #9</text>
+  </g>
+</svg>
