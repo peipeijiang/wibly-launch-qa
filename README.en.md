@@ -37,21 +37,31 @@ flowchart TD
     M1["📐 Evaluation Methodologies<br/>gstack · pdp-audit · ux-builder · ecommerce-skills"] -.->|Heuristic criteria| P
     P -->|API states · DOM geometry · /tmp captures| R["📄 Audit Report & Glossary<br/>reports/wibly-qa-audit-2026-12-01.md · GLOSSARY.md"]
     R --> S["📋 Parent Spec #1<br/>Scope · Verification Seam · Boundaries"]
-    S --> B2["🔴 Bug #2 [Critical]<br/>Attribution Drop & JP 500 Fallback"]
-    S --> B47["🟠 Bugs #4 – #7 [High]<br/>PDP Variants/Sticky · Checkout · Nav & PLPs"]
-    S --> E89["🟣 Enhancements #8 – #9 [High / Medium]<br/>8.38MB Media Opt · /es L10n & SEO"]
+    S --> ENG["⚙️ Core Funnel &amp; Engineering Stability"]
+    S --> ECOM["🛒 E-Commerce Logic &amp; Conversion UX"]
     S -.->|Out of Scope| OOS["🚫 Excluded Boundaries<br/>Live Order Submit · Source Code · Visual Direction"]
+
+    ENG --> B2["🔴 Bug #2 [Critical]<br/>Attribution Drop & JP 500 Fallback"]
     B2 -->|Blocks #3| B3["🔴 Bug #3 [Critical]<br/>Cart Quote Freeze · Broken Thumbnails · 32×32 Steppers"]
+    ENG --> E8["🟣 Enhancement #8 [High]<br/>8.38MB PNG Opt &amp; FCP Speed"]
+
+    ECOM --> B45["🟠 Bugs #4 – #5 [High]<br/>PDP Variant Sync · Sticky CTA &amp; Cart Drawer"]
+    ECOM --> B67["🟠 Bugs #6 – #7 [High]<br/>Checkout/COD Form · 1440px Nav &amp; Empty PLPs"]
+    ECOM --> E9["🟣 Enhancement #9 [Medium]<br/>/es L10n · Trust Signals · SEO Semantics"]
 
     style T fill:#0f172a,stroke:#38bdf8,color:#f8fafc
     style P fill:#1e293b,stroke:#34d399,color:#f8fafc
     style M1 fill:#f8fafc,stroke:#94a3b8,stroke-dasharray: 5 5,color:#334155
     style R fill:#eff6ff,stroke:#3b82f6,color:#1e3a8a
     style S fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    style ENG fill:#f1f5f9,stroke:#475569,color:#0f172a
+    style ECOM fill:#fef3c7,stroke:#d97706,color:#78350f
     style B2 fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
     style B3 fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
-    style B47 fill:#ffedd5,stroke:#ea580c,color:#7c2d12
-    style E89 fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
+    style E8 fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
+    style B45 fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    style B67 fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    style E9 fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
     style OOS fill:#f1f5f9,stroke:#64748b,color:#334155
 ```
 
@@ -59,26 +69,38 @@ flowchart TD
 
 ## Spec, Bug & Enhancement Breakdown
 
-### 1. Parent Spec ([#1](https://github.com/peipeijiang/wibly-launch-qa/issues/1))
+### 1. Spec — Launch Baseline & Boundaries ([#1](https://github.com/peipeijiang/wibly-launch-qa/issues/1))
 
+- **Role:** Defines the Mexico pre-launch quality bar and governs the two ticket tracks below (`#2`–`#9` closed + Playwright probe regression pass completes the Spec).
 - **Verification Seam:** Headless Chromium / Playwright journeys on desktop (`1440×900`) and mobile (`390×844`) asserting visible DOM text, computed viewport geometry, `/api/` payloads, image `naturalWidth`, and asset payload sizes.
 - **Covered Journeys:** `Landing Page`, `PLP` (`/es/products?category=*` & `?q=auto`), sampled `PDP`s (`573`, `569`, `553`, `575`, `559`), `/es/cart`, `COD Address Modal`, Checkout (pre-submit), and 5 info/legal routes (`/es/help`, `/es/shipping`, `/es/terms`, `/es/privacy`, `/es/returns`).
 - **Out-of-Scope Boundaries:** Never submit real production PayPal or COD orders; application source-code refactoring happens in the separate `wibly.shop` codebase; subjective product photography style and creative merchandising direction rest with Design.
 
 ---
 
-### 2. Bug (`#2`–`#7`) & Enhancement (`#8`–`#9`) Catalog
+### 2. Core Funnel & Engineering Stability (`2 Bugs` + `1 Enhancement`)
 
-| Issue | Type / Priority | Verified Defect & Evidence | Acceptance Target | Dependency |
-| :--- | :--- | :--- | :--- | :--- |
-| [#2](https://github.com/peipeijiang/wibly-launch-qa/issues/2) | `Bug` · Critical | Internal links drop `countryCode=MX&channelNo=AT1`; cold-opened PDPs fall back to `$9.00 USD` / `¥3,193 JPY`, call `/api/promotion/shipping/country/JP` (`500 SHIPPING_CONFIG_ERROR`), and default COD `País` to `Japan` | Preserve `Attribution Params` across navigation; cold `/es` routes default to `MX` / `MXN$` and return HTTP `200` on shipping config | — |
-| [#3](https://github.com/peipeijiang/wibly-launch-qa/issues/3) | `Bug` · Critical | `+` suffers `1.5–2s` async lag locking `Pagar` on `"Updating server quote..."`; `/img-proxy/img/ibank/...` thumbnails return `200` yet decode at `nw=0`; steppers measure `32×32px` without `aria-label` | Guard duplicate clicks with pending state & recoverable error UI; render thumbnails (`naturalWidth > 0`); enlarge steppers to `>=44×44px` | Blocked by [#2](https://github.com/peipeijiang/wibly-launch-qa/issues/2) |
-| [#4](https://github.com/peipeijiang/wibly-launch-qa/issues/4) | `Bug` · High | PID `573` labels sizes as `Color` without gallery sync; PID `569` flattens `3 types × 5 colors` (15 SKUs) into one grid; `Variant Swatch` thumbnails decode at `nw=0` | Sync `PDP` gallery & price on `Variant Swatch` click; label sizes as `Tamaño`/`Modelo`; split multi-attribute SKUs; decode all swatch thumbnails | — |
-| [#5](https://github.com/peipeijiang/wibly-launch-qa/issues/5) | `Bug` · High | Scroll height (`15277px` desktop / `7620px` mobile) hides price at bottom; mobile `Añadir al Carrito` sits at `y=1299px`; toast-only feedback & competing `PayPal` button | Add sticky `Buy Box` price/CTA bar on scroll; surface mobile ATC above fold; subdue `PayPal` hierarchy; open persistent Cart drawer on add | — |
-| [#6](https://github.com/peipeijiang/wibly-launch-qa/issues/6) | `Bug` · High | Always-exposed coupon input; broken `PayPal` icon & missing card/OXXO options; multi-column `COD Address Modal` with expanded `Apt, suite`, English copy, missing required markers & `autocomplete`/`inputmode` | Collapse coupon behind link; fix PayPal icon & surface local payment options; localize single-column COD form with required/optional labels, `autocomplete`, and `inputmode` | Align `País` with [#2](https://github.com/peipeijiang/wibly-launch-qa/issues/2) |
-| [#7](https://github.com/peipeijiang/wibly-launch-qa/issues/7) | `Bug` · High | `1440px` nav clips `Home & Kitchen` (`right=1445`) & `Gifts for her` (`right=1573`); categories `635/637/642` & cold `648` render `0` cards; PLPs lack sort/filters | Keep `1440×900` nav within viewport or overflow menu; populate or clean up empty categories; add working PLP sort & basic filters | — |
-| [#8](https://github.com/peipeijiang/wibly-launch-qa/issues/8) | `Enhancement` · High | Of `195` audited image URLs, `67 >500KB` and `47 >2MB` (max `8.38 MB` PNG), causing `2768ms` FCP and `31` undecoded images (`nw=0`) after scroll | Serve responsive WebP/AVIF (`<300KB` cards, zero `>2MB`); set eager hero loading & explicit dimensions; achieve `0` `nw=0` & `<1800ms` FCP | — |
-| [#9](https://github.com/peipeijiang/wibly-launch-qa/issues/9) | `Enhancement` · Medium | English leakage on `/es` chrome & 5 legal/help pages; `>40%` markdowns, unrounded savings, no title rating anchor & 5★-only reviews; `http://` `hreflang`; missing `<header>`, `<h1>`, breadcrumbs & `JSON-LD` | Complete Mexican Spanish translation; clean savings rounding, title rating anchor & histogram UI; `https://` `hreflang`; semantic landmarks, breadcrumbs & `Product` `JSON-LD` | — |
+> Covers URL attribution persistence, backend error fallbacks, Cart async state handling, and media payload performance—failures here directly block checkout or stall asset decoding.
+
+| Issue | Type / Priority | Sub-domain | Verified Defect & Evidence | Acceptance Target | Dependency |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| [#2](https://github.com/peipeijiang/wibly-launch-qa/issues/2) | `Bug` · Critical | Attribution & Region Routing | Internal links drop `countryCode=MX&channelNo=AT1`; cold-opened PDPs fall back to `$9.00 USD` / `¥3,193 JPY`, call `/api/promotion/shipping/country/JP` (`500 SHIPPING_CONFIG_ERROR`), and default COD `País` to `Japan` | Preserve `Attribution Params` across navigation; cold `/es` routes default to `MX` / `MXN$` and return HTTP `200` on shipping config | — |
+| [#3](https://github.com/peipeijiang/wibly-launch-qa/issues/3) | `Bug` · Critical | Cart Quote & Rendering | `+` suffers `1.5–2s` async lag locking `Pagar` on `"Updating server quote..."`; `/img-proxy/img/ibank/...` thumbnails return `200` yet decode at `nw=0`; steppers measure `32×32px` without `aria-label` | Guard duplicate clicks with pending state & recoverable error UI; render thumbnails (`naturalWidth > 0`); enlarge steppers to `>=44×44px` | Blocked by [#2](https://github.com/peipeijiang/wibly-launch-qa/issues/2) |
+| [#8](https://github.com/peipeijiang/wibly-launch-qa/issues/8) | `Enhancement` · High | Media Payloads & FCP | Of `195` audited image URLs, `67 >500KB` and `47 >2MB` (max `8.38 MB` PNG), causing `2768ms` FCP and `31` undecoded images (`nw=0`) after scroll | Serve responsive WebP/AVIF (`<300KB` cards, zero `>2MB`); set eager hero loading & explicit dimensions; achieve `0` `nw=0` & `<1800ms` FCP | — |
+
+---
+
+### 3. E-Commerce Logic & Conversion UX (`4 Bugs` + `1 Enhancement`)
+
+> Conversion, merchandising, and usability defects audited against `pdp-audit`, `ux-builder` (Baymard / WCAG 2.2), `checkout-ux`, `discounts`, and `ecommerce-reviews`, separated from core infrastructure stability:
+
+| Issue | Type / Priority | E-Commerce Module & Rules | Heuristic Violation & Evidence | Acceptance Target | Dependency |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| [#4](https://github.com/peipeijiang/wibly-launch-qa/issues/4) | `Bug` · High | **PDP Merchandising & Variants**<br/>`pdp-audit G10/V4` · `product-page` | PID `573` labels sizes as `Color` and keeps gallery at `1 / 5` on `105x51 cm`; PID `569` flattens `3 types × 5 colors` (15 SKUs) into one grid; `Variant Swatch` thumbnails decode at `nw=0` | Sync `PDP` gallery & price on `Variant Swatch` click; label sizes as `Tamaño`/`Modelo`; split multi-attribute SKUs; decode all swatch thumbnails | — |
+| [#5](https://github.com/peipeijiang/wibly-launch-qa/issues/5) | `Bug` · High | **PDP Fold & Scroll Decision Flow**<br/>`pdp-audit B5/M2/B2/B1` | Scroll height (`15277px` desktop / `7620px` mobile) hides price at bottom; mobile `Añadir al Carrito` sits at `y=1299px`; toast-only feedback & competing bright-yellow `PayPal` CTA | Add sticky `Buy Box` price/CTA bar on scroll; surface mobile ATC above fold; subdue `PayPal` hierarchy; open persistent Cart drawer on add | — |
+| [#6](https://github.com/peipeijiang/wibly-launch-qa/issues/6) | `Bug` · High | **Checkout Retention & COD Form**<br/>`checkout-ux #6` · `Baymard` | Always-exposed coupon input (triggers coupon-hunting exits); broken `PayPal` icon & missing card/OXXO options; multi-column `COD Address Modal` with expanded `Apt, suite`, English copy, missing required markers & `autocomplete`/`inputmode` | Collapse coupon behind link; fix PayPal icon & surface local payment options; localize single-column COD form with required/optional labels, `autocomplete`, and `inputmode` | Align `País` with [#2](https://github.com/peipeijiang/wibly-launch-qa/issues/2) |
+| [#7](https://github.com/peipeijiang/wibly-launch-qa/issues/7) | `Bug` · High | **Navigation & PLP Discovery**<br/>`ux-builder Part 9–10` | `1440px` nav clips `Home & Kitchen` (`right=1445`) & `Gifts for her` (`right=1573`); categories `635/637/642` & cold `648` render `0` cards; PLPs lack sort/filters | Keep `1440×900` nav within viewport or overflow menu; populate or clean up empty categories; add working PLP sort & basic filters | — |
+| [#9](https://github.com/peipeijiang/wibly-launch-qa/issues/9) | `Enhancement` · Medium | **Localization, Trust & SEO**<br/>`discounts` · `reviews` · `ux-builder Part 16` | English leakage on `/es` chrome & 5 legal/help pages; `>40%` markdowns, unrounded savings, no title rating anchor & 5★-only reviews; `http://` `hreflang`; missing `<header>`, `<h1>`, breadcrumbs & `JSON-LD` | Complete Mexican Spanish translation; clean savings rounding, title rating anchor & histogram UI; `https://` `hreflang`; semantic landmarks, breadcrumbs & `Product` `JSON-LD` | — |
 
 ---
 
